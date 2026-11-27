@@ -178,12 +178,21 @@ hints=agent
 
 截至目前為止，值得關注的 `chatgpt.com` Query String 包括：
 
-| 參數                  | 用途                | 建議程度         |
-| --------------------- | ------------------- | ---------------- |
-| `prompt`              | 預先帶入提示詞      | 適合個人捷徑     |
-| `q`                   | `prompt` 的相容形式 | 不建議新工具使用 |
-| `temporary-chat=true` | 開啟暫時聊天        | 適合個人捷徑     |
-| `hints=search`        | 提示使用網路搜尋    | 可實驗，不保證   |
+| 參數             | 範例值          | 用途                            | 可靠程度         |
+| ---------------- | --------------- | ------------------------------- | ---------------- |
+| `prompt`         | What is ChatGPT | 預填提示詞                      | 高               |
+| `q`              | What is ChatGPT | 預填提示詞，`prompt` 的相容形式 | 高               |
+| `temporary-chat` | true            | 開啟暫時聊天                    | 高               |
+| `hints`          | search          | 預選網路搜尋功能                | 高               |
+| `hints`          | research        | Deep Research                   | 實驗性           |
+| `hints`          | picture_v2      | 圖片生成                        | 實驗性           |
+| `hints`          | tatertot        | Study Mode                      | 實驗性           |
+| `hints`          | agent           | Agent Mode（舊版）              | 實驗性           |
+| `hints`          | slurm           | 使用外部資料來源                | 實驗性           |
+| `hints`          | canvas          | Canvas（舊版）                  | 舊功能           |
+| `model`          | auto            | 自動選擇模型                    | 視前端版本而定   |
+| `model`          | 模型識別名稱    | 嘗試指定模型                    | 視帳號及版本而定 |
+| `ref`            | ext             | 標示來自瀏覽器擴充功能          | 有歷史使用紀錄   |
 
 這些網址參數很適合改善個人工作流程，但它們的本質仍是 ChatGPT 前端實作細節。建立工具時，應保留失效處理與定期驗證機制，避免將它們視為具有長期相容性保證的公開 API。
 
