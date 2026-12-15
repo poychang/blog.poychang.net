@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 	PWA 值得更好的發展：從 HTML `<install>` 元素談 AI 時代的應用程式生態
+title: 	PWA 值得更好的發展：從 HTML <install> 元素談 AI 時代的應用程式生態
 date: 2026-12-15 09:28
 author: Poy Chang
 comments: true
