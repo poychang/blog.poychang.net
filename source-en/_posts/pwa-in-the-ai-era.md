@@ -119,7 +119,7 @@ The Web Install API is currently enabled by default in Edge, Chrome 158, and cor
 
 **The value of the Web Install API isn't just that it makes PWAs easier to install. It means distributing an app doesn't have to depend on a centralized app store.**
 
-Microsoft's [Contoso App Store demo](https://microsoftedge.github.io/web-install-api-demos/) shows what this kind of app distribution could look like.
+Microsoft's [Contoso App Store demo](https://microsoftedge.github.io/Demos/pwa-store/) shows what this kind of app distribution could look like.
 
 > The whole web can be an app store.
 
