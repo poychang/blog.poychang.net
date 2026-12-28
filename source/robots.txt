@@ -7,4 +7,5 @@ Allow: /
 
 User-agent: *
 Sitemap: https://blog.poychang.net/sitemap.xml
+Sitemap: https://blog.poychang.net/en/sitemap.xml
 Disallow: /api/

@@ -160,7 +160,9 @@ var searchFunc = function(path, searchId, contentId) {
           searchResult.titleMatches = titleMatches;
           searchResult.contentMatches = contentMatches;
           searchResult.firstOccur = firstOccur < 0 ? Number.MAX_SAFE_INTEGER : firstOccur;
-          searchResult.str = "<li><a href='"+ dataUrl +"' class='search-result-title'>"+ dataTitle +"</a>";
+          var titleText = document.createElement("span");
+          titleText.textContent = dataTitle;
+          searchResult.str = "<li><a href='"+ dataUrl +"' class='search-result-title'>"+ titleText.innerHTML +"</a>";
           if (firstOccur >= 0) {
             var matchContent = buildSnippet(dataContent, firstOccur);
 

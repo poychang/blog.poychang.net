@@ -3,10 +3,12 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "build": "hexo generate",
+    "build": "hexo generate --bail && npm run build:en",
     "clean": "hexo clean",
     "deploy": "hexo deploy",
-    "server": "hexo server"
+    "server": "hexo server",
+    "build:en": "node tools/build-english.cjs",
+    "test:site": "node --test tools/site-output.test.cjs"
   },
   "hexo": {
     "version": "8.1.2"

@@ -27,6 +27,7 @@
       <% for (var i in theme.nav) { %><!--
      --><li><a href="<%- url_for(theme.nav[i]) %>"><%= __('nav.'+i).replace("nav.", "") %></a></li><!--
    --><% } %>
+      <li><%- partial('_partial/language_switch') %></li>
     </ul>
   </div>
 </header>

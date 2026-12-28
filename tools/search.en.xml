@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<search>
+{% for post in posts.toArray() %}
+  {% if post.indexing == undefined or post.indexing %}
+  <entry>
+    <title>{{ post.title | escape }}</title>
+    {% set path = (url + post.path) | replace(r/\/{2,}/g, '/') | uriencode | escape %}
+    <link href="{{ path }}"/>
+    <url>{{ path }}</url>
+    <content type="html">{{ post.content | noControlChars | escape }}</content>
+  </entry>
+  {% endif %}
+{% endfor %}
+</search>
