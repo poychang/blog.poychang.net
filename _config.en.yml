@@ -7,5 +7,11 @@ source_dir: source-en
 public_dir: .hexo-en/site
 theme_config:
   rss: false
+  nav:
+    home: /
+    about: /about.html
+    articles: /archives/
+    category: /category.html
+    search: /search.html
 search:
   template: tools/search.en.xml
