@@ -1,14 +1,10 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
+const { readEnglishSlugs } = require(path.join(hexo.base_dir, 'tools/english-slugs.cjs'));
+
 const postsDir = path.join(hexo.base_dir, 'source-en', '_posts');
-const translated = new Set(
-  fs.existsSync(postsDir)
-    ? fs.readdirSync(postsDir)
-        .filter(name => /^[a-z0-9]+(?:-[a-z0-9]+)*\.md$/.test(name))
-        .map(name => name.slice(0, -3))
-    : []
-);
+const translated = new Set(fs.existsSync(postsDir) ? readEnglishSlugs(hexo.base_dir) : []);
 
 hexo.extend.helper.register('blog_language', function () {
   const english = this.config.language === 'en';

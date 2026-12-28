@@ -1,14 +1,24 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { test } = require('node:test');
+const path = require('node:path');
+const { readEnglishSlugs } = require('./english-slugs.cjs');
 
 const origin = 'https://blog.poychang.net';
 const read = route => fs.readFileSync('public/' + route, 'utf8');
-const slugs = fs.readdirSync('source-en/_posts')
-  .filter(name => /^[a-z0-9]+(?:-[a-z0-9]+)*\.md$/.test(name))
-  .map(name => name.slice(0, -3));
+const slugs = readEnglishSlugs(path.resolve(__dirname, '..'));
 const hrefs = html => [...html.matchAll(/\bhref="([^"]+)"/g)].map(match => match[1]);
-const xmlUrls = xml => [...xml.matchAll(/<url>([^<]+)<\/url>/g)].map(match => match[1]);
+const xmlUrls = xml => [...xml.matchAll(/<url>([^<]+)<\/url>/g)].map(match => match[1].replace(/^\/+/, '/'));
+
+function englishIndexLinks() {
+  const pagination = 'public/en/page';
+  const pages = fs.existsSync(pagination)
+    ? fs.readdirSync(pagination, { withFileTypes: true })
+        .filter(entry => entry.isDirectory() && /^\d+$/.test(entry.name))
+        .map(entry => 'en/page/' + entry.name + '/index.html')
+    : [];
+  return new Set(['en/index.html', ...pages].flatMap(page => hrefs(read(page))));
+}
 
 function checkPair(slug) {
   const path = slug ? slug + '/' : '';
@@ -37,16 +47,25 @@ test('home pages and translated articles have reciprocal language links and cano
 });
 
 test('each edition has an isolated index; untranslated posts remain at the root', () => {
-  const home = hrefs(read('en/index.html'));
   const enSearch = read('en/search.xml');
-  const zhSearch = read('search.xml');
-  const zhOnly = 'github-agents-tab-beginners';
-  assert.deepEqual(xmlUrls(enSearch).sort(), slugs.map(x => '/en/' + x + '/').sort());
-  assert.ok(xmlUrls(zhSearch).map(x => x.replace(/^\/\//, '/')).includes('/' + zhOnly + '/'));
-  assert.ok(!xmlUrls(zhSearch).some(x => x.startsWith('/en/')));
-  assert.ok(!fs.existsSync('public/en/' + zhOnly + '/index.html'));
-  assert.ok(hrefs(read(zhOnly + '/index.html')).includes('/en/'));
-  for (const slug of slugs) assert.ok(home.includes('/en/' + slug + '/'));
+  const zhUrls = new Set(xmlUrls(read('search.xml')));
+  const translated = new Set(slugs.map(slug => '/' + slug + '/'));
+  assert.deepEqual(xmlUrls(enSearch).sort(), [...translated].map(url => '/en' + url).sort());
+  assert.ok(![...zhUrls].some(url => url.startsWith('/en/')), 'English URL leaked into Chinese search');
+  const indexLinks = englishIndexLinks();
+  for (const url of translated) {
+    assert.ok(zhUrls.has(url), 'missing original in Chinese search: ' + url);
+    assert.ok(indexLinks.has('/en' + url), 'missing translation across English index pages: ' + url);
+  }
+
+  const zhOnly = [...zhUrls].find(url => !translated.has(url));
+  if (zhOnly) {
+    const file = decodeURIComponent(zhOnly.slice(1)) + 'index.html';
+    assert.ok(!fs.existsSync('public/en/' + file), 'untranslated post was published in English: ' + zhOnly);
+    const html = read(file);
+    assert.ok(hrefs(html).includes('/en/'));
+    assert.doesNotMatch(html, /<link\b(?=[^>]*\brel="?alternate"?\b)(?=[^>]*\bhreflang="en")[^>]*>/, 'untranslated post advertises an English alternate: ' + zhOnly);
+  }
 });
 
 test('English navigation, theme assets and sitemap are generated', () => {

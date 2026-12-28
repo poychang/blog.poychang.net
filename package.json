@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build": "hexo generate --bail && npm run build:en",
-    "clean": "hexo clean",
+    "clean": "hexo clean && node tools/clean-english.cjs",
     "deploy": "hexo deploy",
     "server": "hexo server",
     "build:en": "node tools/build-english.cjs",
