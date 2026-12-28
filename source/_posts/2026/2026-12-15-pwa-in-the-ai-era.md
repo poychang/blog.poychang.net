@@ -118,7 +118,7 @@ Microsoft 與 Google 在 Chromium 上合作實作的 Web Install API，正試圖
 
 **Web Install API 的價值不只是讓 PWA 更容易安裝，而是讓應用程式的分發不再必然依賴集中式的應用程式商店。**
 
-Microsoft 提供了 [Contoso App Store 示範網站](https://microsoftedge.github.io/web-install-api-demos/)，展示這類應用程式分發模式的可能性。
+Microsoft 提供了 [Contoso App Store 示範網站](https://microsoftedge.github.io/Demos/pwa-store/)，展示這類應用程式分發模式的可能性。
 
 > 整個 Web 都可以成為 App Store。
 
