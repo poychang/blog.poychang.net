@@ -1,0 +1,17 @@
+# Overlay for the English edition. The root config and Cactus theme are shared.
+language: en
+url: https://blog.poychang.net/en/
+root: /en/
+description: Poy Chang's Blog. English articles on software development, AI, and technology.
+source_dir: source-en
+public_dir: .hexo-en/site
+theme_config:
+  rss: false
+  nav:
+    home: /
+    about: /about.html
+    articles: /archives/
+    category: /category.html
+    search: /search.html
+search:
+  template: tools/search.en.xml

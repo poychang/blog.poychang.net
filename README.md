@@ -80,3 +80,10 @@ npm run server
 - [Hexo 官方文件](https://hexo.io/docs/)
 - [Cactus 主題](https://github.com/probberechts/hexo-theme-cactus)
 - [Poy Chang 的 GitHub 個人頁](https://github.com/poychang)與[部落格作者介紹](https://blog.poychang.net/about/)（作者資訊參考來源）
+
+## 中文與英文站台
+
+- 中文文章保留在 `source/_posts/`，網址不變。英文文章放在 `source-en/_posts/<slug>.md`，檔名和 front matter 的 `permalink: <slug>/` 都沿用中文原文的 slug，不含日期或 `en/`。有英文檔案的文章會自動建立雙向語言連結；未翻譯的中文文章只會連到英文首頁。
+- `_config.en.yml` 只覆寫英文語系、網址和輸入／輸出路徑。兩站共用 Hexo、Cactus 和套件鎖定檔，但各自生成文章、分類、搜尋索引、sitemap 和建置快取。
+- `npm ci && npm run build && npm run test:site` 會產生並檢查完整網站。用靜態伺服器開啟 `public/` 可同時預覽 `/` 和 `/en/`。原本的 `npm run server` 仍是中文預覽。
+- PR 只建置驗證，不部署。合併至 `main` 之後，既有 GitHub Pages 工作流程才部署整份 `public/`。

@@ -42,13 +42,13 @@ jobs:
           key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
           restore-keys: |
             ${{ runner.os }}-node-
-      - name: Install hexo-cli
-        run: npm install -g hexo-cli
       - name: Install Dependencies
         if: steps.cache.outputs.cache-hit != 'true'
         run: npm ci
-      - name: use hexo cli to generate website
-        run: hexo generate
+      - name: Build both language editions
+        run: npm run build
+      - name: Verify generated routes and language isolation
+        run: npm run test:site
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
