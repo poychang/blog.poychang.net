@@ -95,6 +95,8 @@ permalink: note-visual-studio/
 
 ## 必裝套件
 
+- [File Explorer](https://marketplace.visualstudio.com/items?itemName=MadsKristensen.WorkflowBrowser)
+  - 在 Solution Explorer（方案總管）中瀏覽實體檔案系統，包括未加入專案的檔案
 - [Visual Studio Spell Checker](https://marketplace.visualstudio.com/items?itemName=EWoodruff.VisualStudioSpellCheckerVS2017andLater)
   - 檢查程式碼英文拼寫是否正確
   - [介紹文](https://blog.poychang.net/visual-studio-spell-checker/)
@@ -103,41 +105,18 @@ permalink: note-visual-studio/
 
 ## 關注套件
 
-- [Whack Whack Terminal](https://marketplace.visualstudio.com/items?itemName=DanielGriffen.WhackWhackTerminal)
-  - 終端機模擬器，讓你可以在 Visual Studio 中開啟各種終端機，如 command prompt、powershell、WSL bash
-  - 快速鍵 `Ctrl` + `\`, `Ctrl` + `\`
-- [BuiltinCmd](https://marketplace.visualstudio.com/items?itemName=lkytal.BuiltinCmd)
-  - 終端機模擬器
-  - 快速鍵 `Ctrl` + `Shift` + `T`
 - [CodeMaid](https://marketplace.visualstudio.com/items?itemName=SteveCadwallader.CodeMaid)
   - 自動程式排版，快速鍵 `Ctrl` + `M`, `空白鍵`
   _ 檢視各個 Method 的循環複雜度
-- [Web Essentials](http://vswebessentials.com/)
-  - Web Essentials 是增強 Visual Studio 在 Web、CSS、JavaScript 開發上的方便性
-  - 再加裝 [Web Extension Pack](https://visualstudiogallery.msdn.microsoft.com/f3b504c6-0095-42f1-a989-51d5fc2a8459?SRC=Home) 裡面包含很多好用的工具
-  - Browser Sync for Visual Studio 可以使用 `CTRL` + `Alt` + `Enter` 來啟動
-- [C# Essentials](https://visualstudiogallery.msdn.microsoft.com/a4445ad0-f97c-41f9-a148-eae225dcc8a5)
-- [SideWaffle Templates for Visual Studio 2015](http://sidewaffle.com/)
-- [Productivity Power Tools](https://visualstudiogallery.msdn.microsoft.com/d0d33361-18e2-46c0-8ff2-4adea1e34fef)
-  - 可以取代已經不維護的 VSCommands for Visual Studio
-- [Developer Assistant](https://visualstudiogallery.msdn.microsoft.com/a1166718-a2d9-4a48-a5fd-504ff4ad1b65)
-  - 寫程式時，IntelliSense 列出 Method 外，還會列出 Sample Code
 - [tangible T4 Editor 2.3.0 plus modeling tools](http://t4-editor.tangible-engineering.com/T4-Editor-Visual-T4-Editing.html)
   - 程式碼產生器編輯器
 - [Force UTF8](https://visualstudiogallery.msdn.microsoft.com/d94a3ad9-0549-4641-89b7-d858407bd6e9)
   - 存檔時自動轉 UTF8 with BOM
-- [Snippet Designer](https://github.com/mmanela/SnippetDesigner)
-  - 用更人性化的方式管理我們常用的或內建的 Code Snippet 程式碼片段
 - [Glyphfriend](https://visualstudiogallery.msdn.microsoft.com/5fd24afb-b3b2-4cec-9b03-1cfcec6123aa?SRC=Home)
   - 讓 Intellisense 顯示方便辨識的圖示
-- [JavaScript Snippet Pack](https://visualstudiogallery.msdn.microsoft.com/423eb4a3-215f-4a8f-9287-1512618ffda3?SRC=Home)
-  - JavaScript 的 Code Snippet
-- [Macros for Visual Studio ](https://marketplace.visualstudio.com/items?itemName=VisualStudioPlatformTeam.MacrosforVisualStudio)
+- [Macros for Visual Studio](https://marketplace.visualstudio.com/items?itemName=VisualStudioPlatformTeam.MacrosforVisualStudio)
   - [介紹文](http://demo.tc/post/833#.WGomoFFb9cM.facebook)
   - 由於巨集腳本沒有同步功能，建議參考介紹文的設定，透過 OneDrive 同步
-- [Snippet Designer](https://marketplace.visualstudio.com/items?itemName=vs-publisher-2795.SnippetDesigner)
-  - 自己寫一個 Code Snippets Template 來產生自己要的程式碼區段
-  - [介紹文 - Code Snippets 產生常用程式碼 Template](http://limitedcode.blogspot.tw/2015/10/visual-studio-code-snippetstemplate.html)
 - [Output Enhancer](https://marketplace.visualstudio.com/items?itemName=NikolayBalakin.Outputenhancer)
   - 幫你的輸出內容加上顏色，方便閱讀
 
