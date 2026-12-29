@@ -69,6 +69,26 @@
         a
           margin-right: 0
 
+  &.header-with-language
+    display: flex
+    align-items: flex-end
+    justify-content: space-between
+    gap: .75rem
+
+    .header-main
+      min-width: 0
+      flex: 1
+
+    .site-language
+      flex: none
+      color: $color-accent-1
+      font-size: .8rem
+      line-height: 15px
+      white-space: nowrap
+
+      &:hover, &:focus-visible
+        text-decoration: underline
+
 if $logo-grayout
   #header:hover
     #logo
@@ -76,6 +96,32 @@ if $logo-grayout
       -webkit-filter: grayscale(100%)
 
 @media screen and (max-width: 480px)
+  #header.header-with-language
+    position: relative
+    align-items: flex-start
+    min-height: 5.5rem
+
+    #title
+      margin-right: 0
+
+    .site-language
+      display: inline-flex
+      align-items: center
+      justify-content: flex-end
+      min-height: 44px
+
+    #nav ul li.icon
+      top: 44px
+      right: 0
+
+      a
+        display: inline-flex
+        align-items: center
+        justify-content: flex-end
+        margin-right: 0
+        min-width: 44px
+        min-height: 44px
+
   #header #title
     display: table
     margin-right: 5rem

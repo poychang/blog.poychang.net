@@ -9,10 +9,11 @@ const translated = new Set(fs.existsSync(postsDir) ? readEnglishSlugs(hexo.base_
 hexo.extend.helper.register('blog_language', function () {
   const english = this.config.language === 'en';
   const route = String(this.page.path || '').replace(/^\/+|(?:\/)?index\.html$|\/+$/g, '');
-  const paired = (this.is_home() && !route) || (this.is_post() && translated.has(route));
+  const home = this.is_home() && !route;
+  const paired = home || (this.is_post() && translated.has(route));
   const slug = paired && route ? route + '/' : '';
   return {
-    english, paired,
+    english, home, paired,
     zh: '/' + slug,
     en: '/en/' + slug,
     target: english ? '/' + slug : '/en/' + slug,
