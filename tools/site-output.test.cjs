@@ -121,3 +121,25 @@ test('About has localized biographies and shared profile information', () => {
     }
   }
 });
+
+test('both editions share the same width shell and About uses the theme grid', () => {
+  const pairs = [
+    ['index.html', 'en/index.html'],
+    ['about/index.html', 'en/about.html'],
+    ['archives/index.html', 'en/archives/index.html'],
+    ['category.html', 'en/category.html'],
+    ['search.html', 'en/search.html'],
+    ['pwa-in-the-ai-era/index.html', 'en/pwa-in-the-ai-era/index.html'],
+  ];
+  for (const file of pairs.flat()) {
+    assert.match(read(file), /<body class="max-width mx-auto px3\b/, file);
+  }
+  for (const root of ['', 'en/']) {
+    assert.match(read(root + 'css/style.css'), /scrollbar-gutter:\s*stable/);
+  }
+  for (const file of pairs[1]) {
+    const html = read(file);
+    assert.match(html, /class="about-profile"/);
+    assert.doesNotMatch(html, /bootstrap-grid\.min\.css/);
+  }
+});
