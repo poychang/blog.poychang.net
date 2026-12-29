@@ -46,7 +46,7 @@ function checkPair(slug) {
   assert.ok(en.includes('rel="canonical" href="' + enUrl + '"'));
 }
 
-test('home pages and translated articles have homepage-only language controls and reciprocal SEO metadata', () => {
+test('home pages and translated articles have reciprocal SEO metadata with no visible language control on articles', () => {
   for (const slug of ['git-in-the-age-of-ai', 'finding-the-freedom-to-annotate-with-ebooks', 'pwa-in-the-ai-era']) {
     assert.ok(slugs.includes(slug), 'missing requested translation: ' + slug);
   }
@@ -80,12 +80,44 @@ test('English navigation, theme assets and sitemap are generated', () => {
   for (const file of ['about.html', 'category.html', 'search.html', 'archives/index.html', 'css/style.css', 'js/search.js', 'images/logo.png']) {
     assert.ok(fs.statSync('public/en/' + file).size > 0, 'missing /en/' + file);
   }
-  for (const file of ['about/index.html', 'en/about.html', 'page/2/index.html']) {
-    assert.doesNotMatch(read(file), /class="site-language"/);
-  }
   assert.ok(read('en/search.html').includes('var path = "/en/"'));
   assert.ok(read('en/search.xml').includes('&lt;install&gt;'));
   const sitemap = read('en/sitemap.xml');
   for (const slug of slugs) assert.ok(sitemap.includes(origin + '/en/' + slug + '/'));
   assert.ok(read('robots.txt').includes(origin + '/en/sitemap.xml'));
+});
+
+function checkSwitch(file, target) {
+  const html = read(file);
+  const links = [...html.matchAll(/<a class="site-language" href="([^"]+)"/g)];
+  assert.deepEqual(links.map(match => match[1]), [target], file);
+  assert.doesNotMatch(html.match(/<div id="nav">[\s\S]*?<\/div>/)[0], /class="site-language"/);
+  assert.ok(fs.existsSync('public' + target + (target.endsWith('/') ? 'index.html' : '')), target);
+}
+
+test('non-article navigation switches to the corresponding edition without dead links', () => {
+  for (const [zh, en] of [
+    ['/about/', '/en/about.html'],
+    ['/archives/', '/en/archives/'],
+    ['/category.html', '/en/category.html'],
+    ['/search.html', '/en/search.html'],
+  ]) {
+    checkSwitch(zh.slice(1) + (zh.endsWith('/') ? 'index.html' : ''), en);
+    checkSwitch(en.slice(1) + (en.endsWith('/') ? 'index.html' : ''), zh);
+  }
+  checkSwitch('page/2/index.html', '/en/');
+  checkSwitch('archives/2026/index.html', '/en/archives/');
+});
+
+test('About has localized biographies and shared profile information', () => {
+  const zh = read('about/index.html');
+  const en = read('en/about.html');
+  assert.match(zh, /來自台灣的軟體開發者/);
+  assert.match(en, /software developer from Taiwan/);
+  for (const html of [zh, en]) {
+    assert.match(html, /class="post about-page"/);
+    for (const item of ['STUDY4', '.NET Conf', '500', 'poypost@gmail.com', '/assets/images/mvp_logo.png', 'https://ghchart.rshah.org/poychang']) {
+      assert.ok(html.includes(item), item);
+    }
+  }
 });
