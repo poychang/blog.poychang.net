@@ -83,7 +83,8 @@ npm run server
 
 ## 中文與英文站台
 
-- 中文文章保留在 `source/_posts/`，網址不變。英文文章放在 `source-en/_posts/<slug>.md`，檔名和 front matter 的 `permalink: <slug>/` 都沿用中文原文的 slug，不含日期或 `en/`。語言切換只顯示在中英文首頁的右側；有譯本的文章仍保留 canonical 與 hreflang 資訊，但不顯示切換連結。
+- 中文文章保留在 `source/_posts/`，網址不變。英文文章放在 `source-en/_posts/<slug>.md`，檔名和 front matter 的 `permalink: <slug>/` 都沿用中文原文的 slug，不含日期或 `en/`。首頁、關於、文章列表、分類、搜尋等非文章頁在頁首右側顯示語言切換；若另一語系沒有對應的分頁或篩選頁，則連到對應總覽或首頁。文章頁保留既有 SEO 資訊，不顯示切換連結。
+- About 的簡介各自維護在 `source/about.md` 與 `source-en/about.md`，共同聯絡資訊和圖片由 `themes/cactus/layout/about.ejs` 提供。更新簡介時請同步兩種語言。
 - `_config.en.yml` 只覆寫英文語系、網址和輸入／輸出路徑。兩站共用 Hexo、Cactus 和套件鎖定檔，但各自生成文章、分類、搜尋索引、sitemap 和建置快取。
 - `npm ci && npm run build && npm run test:site` 會產生並檢查完整網站。用靜態伺服器開啟 `public/` 可同時預覽 `/` 和 `/en/`。原本的 `npm run server` 仍是中文預覽。
 - PR 只建置驗證，不部署。合併至 `main` 之後，既有 GitHub Pages 工作流程才部署整份 `public/`。

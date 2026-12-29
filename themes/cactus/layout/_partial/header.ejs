@@ -1,5 +1,4 @@
-<% const showLanguage = blog_language().home; %>
-<header id="header"<% if (showLanguage) { %> class="header-with-language"<% } %>>
+<header id="header" class="header-with-language">
   <div class="header-main">
     <a class="u-url u-uid" href="<%- url_for("/") %>">
     <% if (theme.logo && theme.logo.enabled) { %>
@@ -32,7 +31,5 @@
       </ul>
     </div>
   </div>
-  <% if (showLanguage) { %>
-    <%- partial('_partial/language_switch') %>
-  <% } %>
+  <%- partial('_partial/language_switch') %>
 </header>
