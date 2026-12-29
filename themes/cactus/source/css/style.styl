@@ -38,8 +38,14 @@ html
   padding: 0
   height: 100%
   border-top: 5px solid $color-accent-1
+  // Keep the viewport width stable when a short page has no vertical scrollbar.
+  scrollbar-gutter: stable
   -webkit-text-size-adjust: 100%
   -ms-text-size-adjust: 100%
+
+@supports not (scrollbar-gutter: stable)
+  html
+    overflow-y: scroll
 
 body
   margin: 0
@@ -136,6 +142,7 @@ body
 @import "_partial/post/actions_mobile"
 @import "_partial/index"
 @import "_partial/article"
+@import "_partial/about"
 @import "_partial/archive"
 @import "_partial/comments"
 @import "_partial/footer"

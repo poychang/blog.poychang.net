@@ -1,40 +1,24 @@
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap-grid.min.css" crossorigin="anonymous">
 <article class="post about-page">
-  <div class="container">
-      <div class="row align-items-start">
-          <div class="col-3">
-              <span class="d-block mt-4">
-                  <img src="https://www.gravatar.com/avatar/c525d15ee116aca696f7af9a926e1788?s=150" alt="Poy Chang" />
-              </span>
-          </div>
-          <div class="col-9">
-              <%- page.content %>
-              <br>
-              <p>poypost@gmail.com</p>
-              <p><%= page.location_label %></p>
-          </div>
+  <div class="about-profile">
+    <img class="about-avatar" width="150" height="150" src="https://www.gravatar.com/avatar/c525d15ee116aca696f7af9a926e1788?s=150" alt="Poy Chang" />
+    <div class="about-bio">
+      <%- page.content %>
+      <div class="about-contact">
+        <p>poypost@gmail.com</p>
+        <p><%= page.location_label %></p>
       </div>
+    </div>
   </div>
   <hr>
-  <div class="container text-center">
-      <div class="row align-items-center">
-          <div class="col">
-              <img src="/assets/images/mvp_logo.png" alt="MVP Logo" />
-          </div>
-          <div class="col">
-              <img src="/assets/images/study4_logo.png" alt="STUDY4" />
-          </div>
-          <div class="col">
-              <img src="/assets/images/angular-taiwan-banner.png" alt="Angular Taiwan" />
-          </div>
-      </div>
+  <div class="about-logos">
+    <img src="/assets/images/mvp_logo.png" alt="MVP Logo" />
+    <img src="/assets/images/study4_logo.png" alt="STUDY4" />
+    <img src="/assets/images/angular-taiwan-banner.png" alt="Angular Taiwan" />
   </div>
   <hr>
-  <!-- githubchart-api start -->
   <!-- https://github.com/2016rshah/githubchart-api -->
   <div>
-      <img src="https://ghchart.rshah.org/poychang" alt="<%= page.activity_label %>" />
+    <img src="https://ghchart.rshah.org/poychang" alt="<%= page.activity_label %>" />
   </div>
-  <!-- githubchart-api end -->
   <hr>
 </article>
