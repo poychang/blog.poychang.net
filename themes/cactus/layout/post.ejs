@@ -2,7 +2,6 @@
   <header>
     <%- partial('_partial/post/home_title') %>
     <%- partial('_partial/post/title', { post: page, index: false, class_name: 'posttitle' }) %>
-    <p class="post-language"><%- partial('_partial/language_switch') %></p>
     <div class="meta">
       <span class="author p-author h-card" itemprop="author" itemscope itemtype="http://schema.org/Person">
         <span class="p-name" itemprop="name"><% if (page.author) { %><%- page.author %><% } else { %><%- config.author %><% } %></span>

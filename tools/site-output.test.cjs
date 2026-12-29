@@ -28,8 +28,16 @@ function checkPair(slug) {
   const enUrl = origin + '/en/' + path;
   assert.match(zh, /<html lang=zh(?:-|>)/);
   assert.match(en, /<html lang=en>/);
-  assert.ok(hrefs(zh).includes('/en/' + path));
-  assert.ok(hrefs(en).includes('/' + path));
+  if (!slug) {
+    assert.match(zh, /<a class="site-language" href="\/en\/"[^>]*>English<\/a>/);
+    assert.match(en, /<a class="site-language" href="\/"[^>]*>繁體中文<\/a>/);
+    for (const html of [zh, en]) {
+      assert.doesNotMatch(html.match(/<div id="nav">[\s\S]*?<\/div>/)[0], /class="site-language"/);
+    }
+  } else {
+    assert.doesNotMatch(zh, /class="site-language"/);
+    assert.doesNotMatch(en, /class="site-language"/);
+  }
   for (const html of [zh, en]) {
     assert.ok(html.includes('hreflang="zh-TW" href="' + zhUrl + '"'));
     assert.ok(html.includes('hreflang="en" href="' + enUrl + '"'));
@@ -38,7 +46,7 @@ function checkPair(slug) {
   assert.ok(en.includes('rel="canonical" href="' + enUrl + '"'));
 }
 
-test('home pages and translated articles have reciprocal language links and canonical URLs', () => {
+test('home pages and translated articles have homepage-only language controls and reciprocal SEO metadata', () => {
   for (const slug of ['git-in-the-age-of-ai', 'finding-the-freedom-to-annotate-with-ebooks', 'pwa-in-the-ai-era']) {
     assert.ok(slugs.includes(slug), 'missing requested translation: ' + slug);
   }
@@ -63,7 +71,7 @@ test('each edition has an isolated index; untranslated posts remain at the root'
     const file = decodeURIComponent(zhOnly.slice(1)) + 'index.html';
     assert.ok(!fs.existsSync('public/en/' + file), 'untranslated post was published in English: ' + zhOnly);
     const html = read(file);
-    assert.ok(hrefs(html).includes('/en/'));
+    assert.doesNotMatch(html, /class="site-language"/);
     assert.doesNotMatch(html, /<link\b(?=[^>]*\brel="?alternate"?\b)(?=[^>]*\bhreflang="en")[^>]*>/, 'untranslated post advertises an English alternate: ' + zhOnly);
   }
 });
@@ -71,6 +79,9 @@ test('each edition has an isolated index; untranslated posts remain at the root'
 test('English navigation, theme assets and sitemap are generated', () => {
   for (const file of ['about.html', 'category.html', 'search.html', 'archives/index.html', 'css/style.css', 'js/search.js', 'images/logo.png']) {
     assert.ok(fs.statSync('public/en/' + file).size > 0, 'missing /en/' + file);
+  }
+  for (const file of ['about/index.html', 'en/about.html', 'page/2/index.html']) {
+    assert.doesNotMatch(read(file), /class="site-language"/);
   }
   assert.ok(read('en/search.html').includes('var path = "/en/"'));
   assert.ok(read('en/search.xml').includes('&lt;install&gt;'));
